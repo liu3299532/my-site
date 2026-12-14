@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留言联系 - 刘小峰的个人网站</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">LXF<span>.dev</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="works.html">我的作品</a></li>
+      <li><a href="contact.html" class="active">留言联系</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">留言联系</h1>
+    <!-- 复用实训3的表单验证技术 -->
+    <form id="msgForm" class="msg-form" novalidate>
+      <div class="form-item">
+        <label for="name">您的称呼</label>
+        <input type="text" id="name" required minlength="2" maxlength="20" placeholder="怎么称呼您？">
+        <p class="error" id="nameErr"></p>
+      </div>
+      <div class="form-item">
+        <label for="email">邮箱</label>
+        <input type="email" id="email" required placeholder="example@mail.com">
+        <p class="error" id="emailErr"></p>
+      </div>
+      <div class="form-item">
+        <label for="msg">留言内容</label>
+        <textarea id="msg" rows="5" required minlength="5" placeholder="想说点什么（至少5个字）"></textarea>
+        <p class="error" id="msgErr"></p>
+      </div>
+      <button type="submit" class="btn">发送留言</button>
+      <p class="hint">静态网站无后端，提交后仅做前端验证与提示；如需真实收信可接入表单服务。</p>
+    </form>
+  </main>
+
+  <footer class="footer">© 2026 刘小峰 · 实训11 个人网站制作（手写版）</footer>
+  <script>
+    const form = document.getElementById('msgForm');
+    function err(id, m) { document.getElementById(id).textContent = m; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let ok = true;
+      err('nameErr',''); err('emailErr',''); err('msgErr','');
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      if (name.length < 2) { err('nameErr','称呼至少2个字符'); ok = false; }
+      if (!/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(email)) { err('emailErr','邮箱格式不正确'); ok = false; }
+      if (msg.length < 5) { err('msgErr','留言至少5个字符'); ok = false; }
+      if (ok) { alert('留言验证通过！感谢您的留言，' + name); form.reset(); }
+    });
+  </script>
+</body>
+</html>
